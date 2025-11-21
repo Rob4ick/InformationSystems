@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC
+        "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+        "http://hibernate.org/dtd/hibernate-mapping-3.0.dtd">
+
+<hibernate-mapping package="com.example.model">
+    <class name="Vehicle" table="Vehicle">
+        <id name="id" column="id" type="long">
+            <generator class="identity"/>
+        </id>
+        
+        <property name="name" column="name" type="java.lang.String" not-null="true"/>
+
+        <component name="coordinates" class="Coordinates">
+            <property name="x" type="java.lang.Double">
+                <column name="x" not-null="true"/>
+            </property>
+            <property name="y" type="java.lang.Integer">
+                <column name="y" not-null="true"/>
+            </property>
+        </component>
+
+        <property name="creationDate" column="creation_date" type="java.time.LocalDate" generated="insert"/>
+
+        <property name="type" column="type" not-null="true">
+            <type name="org.hibernate.type.EnumType">
+                <param name="enumClass">com.example.model.VehicleType</param>
+                <param name="useNamed">true</param>
+            </type>
+        </property>
+
+        <property name="enginePower" column="engine_power" type="double" not-null="true"/>
+
+        <property name="numberOfWheels" column="number_of_wheels" type="int" not-null="true"/>
+
+        <property name="capacity" column="capacity" type="double"/>
+
+        <property name="distanceTravelled" column="distance_travelled" type="long" not-null="true"/>
+
+        <property name="fuelConsumption" column="fuel_consumption" type="float" not-null="true"/>
+
+        <property name="fuelType" column="fuel_type" not-null="true">
+            <type name="org.hibernate.type.EnumType">
+                <param name="enumClass">com.example.model.FuelType</param>
+                <param name="useNamed">true</param>
+            </type>
+        </property>
+    </class>
+</hibernate-mapping>

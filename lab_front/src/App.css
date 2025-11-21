@@ -1,0 +1,13 @@
+/* Minimal app-level helpers; most global styles live in index.css */
+.loading-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 60vh;
+}
+
+.loading {
+  font-size: 16px;
+  color: #666666;
+  text-align: center;
+}

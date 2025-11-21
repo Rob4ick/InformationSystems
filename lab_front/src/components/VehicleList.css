@@ -1,0 +1,263 @@
+.vehicle-list-container {
+    width: 100%;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    padding: 20px;
+    background: var(--brand); /* <-- синий фон */
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-md);
+    border-bottom: none; /* убираем старую серую линию */
+}
+
+.header h1 {
+    color: white; /* белый текст */
+    margin: 0;
+    font-size: 2rem;
+}
+
+.header-actions .btn {
+    background: rgba(255, 255, 255, 0.15);
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    gap: 10px;
+}
+
+.header-actions .btn:hover {
+    background: rgba(255, 255, 255, 0.25);
+}
+
+
+/* Buttons use global styles from index.css */
+
+.btn-edit { background: var(--warning); color: #111827; padding: 6px 10px; font-size: 12px; }
+.btn-edit:hover { background: var(--warning-600); }
+.btn-delete { background: var(--danger); color: #fff; padding: 6px 10px; font-size: 12px; }
+.btn-delete:hover { background: var(--danger-600); }
+
+.loading {
+    text-align: center;
+    padding: 50px;
+    font-size: 18px;
+    color: var(--color-text-muted);
+}
+
+.error-message {
+    background-color: #f8d7da;
+    color: #721c24;
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    border: 1px solid #f5c6cb;
+}
+
+/* Таблица */
+.vehicle-table-container {
+    background: var(--color-surface);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+    overflow-x: auto;
+    overflow-y: hidden;
+    border: 1px solid var(--color-border);
+}
+
+.vehicle-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.vehicle-table th {
+    background-color: #f8fafc;
+    color: var(--color-text);
+    font-weight: 600;
+    padding: 15px 12px;
+    text-align: left;
+    border-bottom: 1px solid var(--color-border);
+    font-size: 14px;
+}
+
+.vehicle-table td {
+    padding: 12px;
+    border-bottom: 1px solid var(--color-border);
+    font-size: 14px;
+    vertical-align: middle;
+}
+
+.vehicle-table tr:hover {
+    background-color: #f9fafb;
+}
+
+.vehicle-table tr:last-child td {
+    border-bottom: none;
+}
+
+.actions-cell {
+    text-align: center;
+    white-space: nowrap;
+}
+
+.actions-cell .btn {
+    margin: 0 4px;
+}
+
+/* Пагинация */
+.pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    padding: 20px;
+    background-color: #f8fafc;
+    border-top: 1px solid var(--color-border);
+}
+
+.pagination button {
+    padding: 8px 12px;
+    border: 1px solid var(--color-border);
+    background: var(--color-surface);
+    color: var(--color-text);
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.pagination button:hover:not(:disabled) {
+    background-color: #eef2ff;
+    border-color: var(--brand);
+}
+
+.pagination button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.pagination .active {
+    background-color: var(--brand);
+    color: white;
+    border-color: var(--brand);
+}
+
+.pagination-info {
+    color: var(--color-text-muted);
+    font-size: 14px;
+    margin: 0 10px;
+}
+
+
+
+/* Пустое состояние */
+.empty-state {
+    text-align: center;
+    padding: 60px 20px;
+    background-color: #f8fafc;
+    border-radius: 12px;
+    border: 2px dashed var(--color-border);
+}
+
+.empty-state p {
+    font-size: 18px;
+    color: var(--color-text-muted);
+    margin-bottom: 20px;
+}
+
+@media (max-width: 768px) {
+    .header {
+        flex-direction: column;
+        gap: 20px;
+        text-align: center;
+    }
+
+    .header-actions {
+        justify-content: center;
+    }
+
+    .vehicle-table-container {
+        overflow-x: auto;
+    }
+
+    .vehicle-table {
+        min-width: 800px;
+    }
+
+    .pagination {
+        flex-wrap: wrap;
+        gap: 5px;
+    }
+}
+.header-actions .btn-secondary {
+    background: #e5e7eb; /* светло-серый */
+    color: #111827;
+    border: 1px solid #d1d5db;
+    transition: background 0.3s ease;
+}
+
+.header-actions .btn-secondary:hover {
+    background: #d1d5db;
+}
+
+/* Информация о найденном транспортном средстве */
+.vehicle-details {
+    margin-top: 30px;
+    background: var(--color-surface, #ffffff);
+    border-radius: 16px;
+    padding: 25px 30px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+    border: 1px solid var(--color-border, #e5e7eb);
+    animation: fadeIn 0.4s ease;
+    transition: all 0.3s ease;
+}
+
+.vehicle-details:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.1);
+}
+
+.vehicle-details h3 {
+    font-size: 1.5rem;
+    color: var(--brand, #2563eb);
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.vehicle-details p {
+    font-size: 15px;
+    color: var(--color-text, #374151);
+    margin: 6px 0;
+    line-height: 1.5;
+    display: flex;
+    justify-content: space-between;
+    border-bottom: 1px dashed var(--color-border, #e5e7eb);
+    padding-bottom: 4px;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 768px) {
+    .vehicle-details {
+        padding: 20px;
+    }
+
+    .vehicle-details p {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 2px;
+    }
+}
+
