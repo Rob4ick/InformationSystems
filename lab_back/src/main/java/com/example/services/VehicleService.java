@@ -1,8 +1,8 @@
 package com.example.services;
 
+import com.example.dao.VehicleDAO;
 import com.example.model.FuelType;
 import com.example.model.Vehicle;
-import com.example.dao.VehicleDAO;
 import com.example.model.VehicleType;
 import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;

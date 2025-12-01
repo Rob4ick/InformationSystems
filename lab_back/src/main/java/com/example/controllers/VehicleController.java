@@ -1,9 +1,11 @@
     package com.example.controllers;
 
+    import com.example.dto.VehicleDTO;
     import com.example.model.FuelType;
     import com.example.model.Vehicle;
     import com.example.model.VehicleType;
     import com.example.services.VehicleService;
+    import jakarta.validation.Valid;
     import lombok.RequiredArgsConstructor;
     import lombok.extern.slf4j.Slf4j;
     import org.springframework.http.HttpStatus;
@@ -23,33 +25,42 @@
 
         @PostMapping
         @ResponseBody
-        public ResponseEntity<Vehicle> createVehicle(@RequestBody Vehicle vehicle) {
-            log.info("Пришло: {}", vehicle);
+        public ResponseEntity<VehicleDTO> createVehicle(@Valid @RequestBody VehicleDTO vehicleDTO) {
+            log.info("Пришло: {}", vehicleDTO);
+
+            Vehicle vehicle = vehicleDTO.toVehicle();
             vehicleService.create(vehicle);
             sseController.sendEvent(vehicleService.readAll());
-            return new ResponseEntity<>(vehicle, HttpStatus.OK);
+
+            return new ResponseEntity<>(vehicle.toDTO(), HttpStatus.OK);
         }
 
         @GetMapping
-        public List<Vehicle> readAllVehicles() {
-            return vehicleService.readAll();
+        public List<VehicleDTO> readAllVehicles() {
+            return vehicleService.readAll()
+                    .stream()
+                    .map(Vehicle::toDTO)
+                    .toList();
         }
 
         @GetMapping("/{id}")
-        public ResponseEntity<Vehicle> getById(@PathVariable("id") long id) {
+        public ResponseEntity<VehicleDTO> getById(@PathVariable("id") long id) {
             Vehicle vehicle = vehicleService.getById(id);
             if (vehicle == null) {
                 return new ResponseEntity<>(HttpStatus.NOT_FOUND);
             }
-            return new ResponseEntity<>(vehicle, HttpStatus.OK);
+            VehicleDTO vehicleDTO = vehicle.toDTO();
+            return new ResponseEntity<>(vehicleDTO, HttpStatus.OK);
         }
 
         @PutMapping("/{id}")
         @ResponseBody
-        public ResponseEntity<Vehicle> updateVehicle(@PathVariable("id") long id, @RequestBody Vehicle vehicle) {
+        public ResponseEntity<VehicleDTO> updateVehicle(@PathVariable("id") long id,
+                                                        @Valid @RequestBody VehicleDTO vehicleDTO) {
+            Vehicle vehicle = vehicleDTO.toVehicle();
             vehicleService.update(id, vehicle);
             sseController.sendEvent(vehicleService.readAll());
-            return new ResponseEntity<>(vehicle, HttpStatus.OK);
+            return new ResponseEntity<>(vehicleDTO, HttpStatus.OK);
         }
 
         @DeleteMapping("/{id}")
@@ -68,9 +79,13 @@
         }
 
         @GetMapping("/special/greaterThan")
-        public ResponseEntity<List<Vehicle>> getVehiclesWithHighFuelConsumption(
+        public ResponseEntity<List<VehicleDTO>> getVehiclesWithHighFuelConsumption(
                 @RequestParam("fuelConsumption") float fuelConsumption) {
-            List<Vehicle> response = vehicleService.getVehiclesWithHighFuelConsumption(fuelConsumption);
+            List<VehicleDTO> response = vehicleService
+                    .getVehiclesWithHighFuelConsumption(fuelConsumption)
+                    .stream()
+                    .map(Vehicle::toDTO)
+                    .toList();
             return new ResponseEntity<>(response, HttpStatus.OK);
         }
 
@@ -80,14 +95,19 @@
         }
 
         @GetMapping("/special/byType")
-        public ResponseEntity<List<Vehicle>> getVehiclesByType(@RequestParam("type") VehicleType type) {
-            return new ResponseEntity<>(vehicleService.getVehicleByType(type), HttpStatus.OK);
+        public ResponseEntity<List<VehicleDTO>> getVehiclesByType(@RequestParam("type") VehicleType type) {
+            List<VehicleDTO> response = vehicleService
+                    .getVehicleByType(type)
+                    .stream()
+                    .map(Vehicle::toDTO)
+                    .toList();
+            return new ResponseEntity<>(response, HttpStatus.OK);
         }
 
         @PutMapping("/special/resetDistance/{id}")
         public ResponseEntity<Boolean> resetVehicleDistanceTravelled(@PathVariable("id") int id) {
-            Boolean ans = vehicleService.resetVehicleDistanceTravelled(id);
+            Boolean response = vehicleService.resetVehicleDistanceTravelled(id);
             sseController.sendEvent(vehicleService.readAll());
-            return new ResponseEntity<>(ans, HttpStatus.OK);
+            return new ResponseEntity<>(response, HttpStatus.OK);
         }
     }
