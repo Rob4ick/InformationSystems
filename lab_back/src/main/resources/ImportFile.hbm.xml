@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC
+        "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+        "http://hibernate.org/dtd/hibernate-mapping-3.0.dtd">
+
+<hibernate-mapping package="com.example.model">
+    <class name="ImportFile" table="ImportFile">
+        <id name="id" column="id" type="java.lang.Long">
+            <generator class="identity"/>
+        </id>
+
+        <property name="name" column="name" type="java.lang.String" not-null="true"/>
+
+        <property name="status" column="status" not-null="true">
+            <type name="org.hibernate.type.EnumType">
+                <param name="enumClass">com.example.model.ImportStatus</param>
+                <param name="useNamed">true</param>
+            </type>
+        </property>
+
+        <property name="importedCount" column="imported_count" type="long" />
+    </class>
+</hibernate-mapping>

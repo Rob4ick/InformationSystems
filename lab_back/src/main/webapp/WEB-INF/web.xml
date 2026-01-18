@@ -6,6 +6,20 @@
 
     <display-name>Spring MVC App</display-name>
 
+    <filter>
+        <filter-name>corsFilter</filter-name>
+        <filter-class>org.springframework.web.filter.DelegatingFilterProxy</filter-class>
+        <init-param>
+            <param-name>contextAttribute</param-name>
+            <param-value>org.springframework.web.servlet.FrameworkServlet.CONTEXT.dispatcher</param-value>
+        </init-param>
+        <async-supported>true</async-supported>
+    </filter>
+    <filter-mapping>
+        <filter-name>corsFilter</filter-name>
+        <url-pattern>/*</url-pattern>
+    </filter-mapping>
+
     <!-- DispatcherServlet -->
     <servlet>
         <servlet-name>dispatcher</servlet-name>
@@ -16,6 +30,11 @@
         </init-param>
         <async-supported>true</async-supported>
         <load-on-startup>1</load-on-startup>
+        <multipart-config>
+            <max-file-size>209715200</max-file-size>
+            <max-request-size>209715200</max-request-size>
+            <file-size-threshold>0</file-size-threshold>
+        </multipart-config>
     </servlet>
 
     <servlet-mapping>

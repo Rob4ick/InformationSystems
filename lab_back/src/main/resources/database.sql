@@ -1,4 +1,4 @@
-CREATE TABLE Vehicle (
+    CREATE TABLE Vehicle (
                          id SERIAL PRIMARY KEY,
                          name VARCHAR(255) NOT NULL CHECK (name <> ''),
                          x DOUBLE PRECISION NOT NULL CHECK (x > -934),
@@ -10,7 +10,15 @@ CREATE TABLE Vehicle (
                          capacity DOUBLE PRECISION CHECK (capacity IS NULL OR capacity > 0),
                          distance_travelled BIGINT NOT NULL CHECK (distance_travelled >= 0),
                          fuel_consumption REAL NOT NULL CHECK (fuel_consumption > 0),
+                         registration_number VARCHAR(10),
                          fuel_type VARCHAR(50) NOT NULL
+);
+
+CREATE TABLE Importfile (
+                        id BIGSERIAL PRIMARY KEY,
+                        name VARCHAR(255) NOT NULL,
+                        status VARCHAR(255) NOT NULL,
+                        imported_count BIGINT
 );
 
 CREATE OR REPLACE FUNCTION count_vehicles_with_low_fuel_consumption(max_consumption REAL)
@@ -37,6 +45,7 @@ CREATE OR REPLACE FUNCTION get_vehicles_with_high_fuel_consumption(min_consumpti
                      capacity DOUBLE PRECISION,
                      distance_travelled BIGINT,
                      fuel_consumption REAL,
+                     registration_number VARCHAR(10),
                      fuel_type VARCHAR(50)
                  ) AS $$
 BEGIN
@@ -53,6 +62,7 @@ BEGIN
             v.capacity,
             v.distance_travelled,
             v.fuel_consumption,
+            v.registration_number,
             v.fuel_type
         FROM Vehicle v
         WHERE v.fuel_consumption > min_consumption
@@ -87,6 +97,7 @@ CREATE OR REPLACE FUNCTION find_vehicles_by_type(vehicle_type_search VARCHAR(50)
                      capacity DOUBLE PRECISION,
                      distance_travelled BIGINT,
                      fuel_consumption REAL,
+                     registration_number VARCHAR(50),
                      fuel_type VARCHAR(50)
                  ) AS $$
 BEGIN
@@ -103,6 +114,7 @@ BEGIN
             v.capacity,
             v.distance_travelled,
             v.fuel_consumption,
+            v.registration_number,
             v.fuel_type
         FROM Vehicle v
         WHERE v.type = vehicle_type_search
