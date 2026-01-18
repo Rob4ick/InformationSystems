@@ -72,6 +72,9 @@ const VehicleTable = ({ vehicles, onEdit, onDelete, currentPage, totalPages, onP
                         <th onClick={() => onSort('fuelType')}>
                             Тип топлива {sortField === 'fuelType' && (sortOrder === 'asc' ? '▲' : '▼')}
                         </th>
+                        <th onClick={() => onSort('registrationNumber')}>
+                            Номер регистрации {sortField === 'registrationNumber' && (sortOrder === 'asc' ? '▲' : '▼')}
+                        </th>
                         <th>Действия</th>
                     </tr>
                     <tr className="filters-row">
@@ -89,6 +92,7 @@ const VehicleTable = ({ vehicles, onEdit, onDelete, currentPage, totalPages, onP
                         <th><input type="text" value={filters.distanceTravelled} onChange={(e) => onFilterChange('distanceTravelled', e.target.value)} placeholder="Фильтр..." /></th>
                         <th><input type="text" value={filters.fuelConsumption} onChange={(e) => onFilterChange('fuelConsumption', e.target.value)} placeholder="Фильтр..." /></th>
                         <th><input type="text" value={filters.fuelType} onChange={(e) => onFilterChange('fuelType', e.target.value)} placeholder="Фильтр..." /></th>
+                        <th><input type="text" value={filters.registrationNumber} onChange={(e) => onFilterChange('registrationNumber', e.target.value)} placeholder="Фильтр..." /></th>
                         <th></th>
                     </tr>
                 </thead>
@@ -114,6 +118,7 @@ const VehicleTable = ({ vehicles, onEdit, onDelete, currentPage, totalPages, onP
                                     {getFuelTypeLabel(vehicle.fuelType)}
                                 </span>
                             </td>
+                            <td>{vehicle.registrationNumber || '—'}</td>
                             <td className="actions-cell">
                                 <button 
                                     className="btn btn-edit"

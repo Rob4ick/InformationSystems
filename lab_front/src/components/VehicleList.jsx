@@ -1,12 +1,10 @@
 import React, { useState, useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
 import VehicleTable from './VehicleTable';
 import VehicleForm from './VehicleForm';
 import './VehicleList.css';
 import API_CONFIG from "../config/api";
 
 const VehicleList = () => {
-    const navigate = useNavigate();
     const [vehicles, setVehicles] = useState([]);
     const [showForm, setShowForm] = useState(false);
     const [editingVehicle, setEditingVehicle] = useState(null);
@@ -28,10 +26,9 @@ const VehicleList = () => {
         capacity: '',
         distanceTravelled: '',
         fuelConsumption: '',
-        fuelType: ''
+        fuelType: '',
+        registrationNumber: ''
     });
-    const [searchId, setSearchId] = useState('');
-    const [foundVehicle, setFoundVehicle] = useState(null);
 
     const handleSort = (field) => {
         if (sortField === field) {
@@ -170,7 +167,8 @@ const VehicleList = () => {
             (!filters.distanceTravelled || v.distanceTravelled === parseFloat(filters.distanceTravelled.trim())) &&
             (!filters.fuelConsumption || v.fuelConsumption >= parseFloat(filters.fuelConsumption.trim())) &&
             (!filters.type || getVehicleTypeLabel(v.type).toLowerCase().includes(filters.type.toLowerCase().trim())) &&
-            (!filters.fuelType || getFuelTypeLabel(v.fuelType).toLowerCase().includes(filters.fuelType.toLowerCase().trim()))
+            (!filters.fuelType || getFuelTypeLabel(v.fuelType).toLowerCase().includes(filters.fuelType.toLowerCase().trim())) &&
+            (!filters.registrationNumber || (v.registrationNumber && v.registrationNumber.toLowerCase().includes(filters.registrationNumber.toLowerCase().trim())))
         );
     });
 
@@ -230,12 +228,13 @@ const VehicleList = () => {
 
     const handleUpdate = async (id, vehicleData) => {
         try {
+            const dataWithId = { ...vehicleData, id: id };
             const response = await fetch(`${API_CONFIG.BASE_URL}/vehicle/${id}`, {
                 method: 'PUT',
                 headers: {
                     'Content-Type': 'application/json'
                 },
-                body: JSON.stringify(vehicleData)
+                body: JSON.stringify(dataWithId)
             });
 
             if (!response.ok) {
@@ -273,30 +272,6 @@ const VehicleList = () => {
         }
     };
 
-    const handleSearchById = async () => {
-        if (!searchId) return;
-
-        setError('');
-
-        try {
-            setLoading(true);
-            const response = await fetch(`${API_CONFIG.BASE_URL}/vehicle/${searchId}`, {
-                headers: { 'Content-Type': 'application/json' }
-            });
-
-            if (!response.ok) {
-                throw new Error(`Транспортное средство с ID ${searchId} не найдено`);
-            }
-
-            const vehicle = await response.json();
-            setFoundVehicle(vehicle);
-        } catch (err) {
-            setError(err.message);
-            setFoundVehicle(null);
-        } finally {
-            setLoading(false);
-        }
-    };
 
 
     if (loading) {
@@ -309,31 +284,14 @@ const VehicleList = () => {
 
     return (
         <div className="vehicle-list-container">
-            <div className="header">
+            <div className="page-header">
                 <h1>Управление коллекцией транспортных средств</h1>
-                <div className="vehicle-search">
-                    <input
-                        type="number"
-                        placeholder="Введите ID ТС"
-                        value={searchId}
-                        onChange={(e) => setSearchId(e.target.value)}
-                    />
-                    <button onClick={handleSearchById}>Найти</button>
-                </div>
-                <div className="header-actions">
-                    <button 
-                        className="btn btn-secondary"
-                        onClick={() => navigate('/special-operations')}
-                    >
-                        Специальные операции
-                    </button>
-                    <button 
-                        className="btn btn-primary"
-                        onClick={() => setShowForm(true)}
-                    >
-                        Добавить транспортное средство
-                    </button>
-                </div>
+                <button 
+                    className="btn btn-primary"
+                    onClick={() => setShowForm(true)}
+                >
+                    Добавить транспортное средство
+                </button>
             </div>
 
             {error && (
@@ -387,22 +345,6 @@ const VehicleList = () => {
                     filters={filters}
                     onFilterChange={handleFilterChange}
                 />
-            )}
-            {foundVehicle && (
-                <div className="vehicle-details">
-                    <h3>Информация о транспортном средстве</h3>
-                    <p><strong>ID:</strong> {foundVehicle.id}</p>
-                    <p><strong>Название:</strong> {foundVehicle.name}</p>
-                    <p><strong>Координаты:</strong> ({foundVehicle.coordinates.x}, {foundVehicle.coordinates.y})</p>
-                    <p><strong>Дата создания:</strong> {new Date(foundVehicle.creationDate).toLocaleDateString('ru-RU')}</p>
-                    <p><strong>Тип:</strong> {getVehicleTypeLabel(foundVehicle.type)}</p>
-                    <p><strong>Мощность двигателя:</strong> {foundVehicle.enginePower} л.с.</p>
-                    <p><strong>Количество колес:</strong> {foundVehicle.numberOfWheels}</p>
-                    <p><strong>Вместимость:</strong> {foundVehicle.capacity || '-'}</p>
-                    <p><strong>Пройденное расстояние:</strong> {foundVehicle.distanceTravelled} км</p>
-                    <p><strong>Расход топлива:</strong> {foundVehicle.fuelConsumption} л/100км</p>
-                    <p><strong>Тип топлива:</strong> {getFuelTypeLabel(foundVehicle.fuelType)}</p>
-                </div>
             )}
         </div>
     );

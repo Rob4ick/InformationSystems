@@ -11,10 +11,12 @@ const VehicleForm = ({ vehicle, onSubmit, onCancel }) => {
         capacity: null,
         distanceTravelled: null,
         fuelConsumption: null,
-        fuelType: 'GASOLINE'
+        fuelType: 'GASOLINE',
+        registrationNumber: ''
     });
 
     const [errors, setErrors] = useState({});
+
 
     useEffect(() => {
         if (vehicle) {
@@ -27,7 +29,8 @@ const VehicleForm = ({ vehicle, onSubmit, onCancel }) => {
                 capacity: vehicle.capacity || null,
                 distanceTravelled: vehicle.distanceTravelled || 0,
                 fuelConsumption: vehicle.fuelConsumption || 0,
-                fuelType: vehicle.fuelType || 'GASOLINE'
+                fuelType: vehicle.fuelType || 'GASOLINE',
+                registrationNumber: vehicle.registrationNumber || ''
             });
         }
     }, [vehicle]);
@@ -97,6 +100,19 @@ const VehicleForm = ({ vehicle, onSubmit, onCancel }) => {
                     newErrors.fuelConsumption = 'Расход топлива должен быть больше 0';
                 } else {
                     delete newErrors.fuelConsumption;
+                }
+                break;
+
+            case 'registrationNumber':
+                if (!value || value.trim() === '') {
+                    newErrors.registrationNumber = 'Номер регистрации не может быть пустым';
+                } else {
+                    const regPattern = /^[ABEKMHOPCTYX]\d{3}[ABEKMHOPCTYX]{2}\d{2,3}$/;
+                    if (!regPattern.test(value.trim())) {
+                        newErrors.registrationNumber = 'Номер должен быть в формате: А123ВС45 или А123ВС123';
+                    } else {
+                        delete newErrors.registrationNumber;
+                    }
                 }
                 break;
         }
@@ -327,6 +343,24 @@ const VehicleForm = ({ vehicle, onSubmit, onCancel }) => {
                                 </option>
                             ))}
                         </select>
+                    </div>
+
+                    <div className="form-group">
+                        <label htmlFor="registrationNumber">Номер регистрации *</label>
+                        <input
+                            type="text"
+                            id="registrationNumber"
+                            name="registrationNumber"
+                            value={formData.registrationNumber}
+                            onChange={handleChange}
+                            className={errors.registrationNumber ? 'error' : ''}
+                            placeholder="А123ВС45"
+                            required
+                        />
+                        {errors.registrationNumber && <span className="error-text">{errors.registrationNumber}</span>}
+                        <small style={{ color: 'var(--color-text-muted)', fontSize: '12px', marginTop: '4px', display: 'block' }}>
+                            Формат: А123ВС45 или А123ВС123
+                        </small>
                     </div>
 
                     <div className="form-actions">

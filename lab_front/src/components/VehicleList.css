@@ -4,33 +4,22 @@
     padding: 20px;
 }
 
-.header {
+.page-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
     margin-bottom: 30px;
     padding: 20px;
-    background: var(--brand); /* <-- синий фон */
+    background: var(--color-surface);
     border-radius: var(--radius-md);
-    box-shadow: var(--shadow-md);
-    border-bottom: none; /* убираем старую серую линию */
+    box-shadow: var(--shadow-sm);
+    border: 1px solid var(--color-border);
 }
 
-.header h1 {
-    color: white; /* белый текст */
+.page-header h1 {
+    color: var(--color-text);
     margin: 0;
-    font-size: 2rem;
-}
-
-.header-actions .btn {
-    background: rgba(255, 255, 255, 0.15);
-    color: #fff;
-    border: 1px solid rgba(255, 255, 255, 0.3);
-    gap: 10px;
-}
-
-.header-actions .btn:hover {
-    background: rgba(255, 255, 255, 0.25);
+    font-size: 1.75rem;
 }
 
 
