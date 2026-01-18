@@ -10,7 +10,7 @@ import java.time.LocalDate;
 @AllArgsConstructor
 @RequiredArgsConstructor
 public class Vehicle {
-    private long id;
+    private Long id;
     private String name;
     private Coordinates coordinates;
     private LocalDate creationDate;
@@ -20,9 +20,12 @@ public class Vehicle {
     private Double capacity;
     private long distanceTravelled;
     private float fuelConsumption;
+    private String registrationNumber;
     private FuelType fuelType;
 
     public VehicleDTO toDTO() {
-        return new VehicleDTO(id, name, new CoordinatesDTO(coordinates.getX(), coordinates.getY()), creationDate, type, enginePower, numberOfWheels, capacity, distanceTravelled, fuelConsumption, fuelType);
+        return new VehicleDTO(id, name, new CoordinatesDTO(coordinates.getX(), coordinates.getY()), creationDate, type,
+                enginePower, numberOfWheels, capacity, distanceTravelled, fuelConsumption, registrationNumber,
+                fuelType);
     }
 }

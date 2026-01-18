@@ -5,7 +5,7 @@
 
 <hibernate-mapping package="com.example.model">
     <class name="Vehicle" table="Vehicle">
-        <id name="id" column="id" type="long">
+        <id name="id" column="id" type="java.lang.Long">
             <generator class="identity"/>
         </id>
         
@@ -38,6 +38,8 @@
         <property name="distanceTravelled" column="distance_travelled" type="long" not-null="true"/>
 
         <property name="fuelConsumption" column="fuel_consumption" type="float" not-null="true"/>
+
+        <property name="registrationNumber" column="registration_number" type="java.lang.String" not-null="true"/>
 
         <property name="fuelType" column="fuel_type" not-null="true">
             <type name="org.hibernate.type.EnumType">
